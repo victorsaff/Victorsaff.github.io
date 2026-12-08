@@ -652,7 +652,9 @@ const DATED = {
     {block:"morning", id:"physicprac-sync", tx:"⭐ PHYSIC 171 Lab Practical Test II (Exam 2) — TODAY at 8:00 AM lab, 100 pts, covers Labs 5–8", badge:"class", top:1, note:"Tue Dec 8 lab slot, TA James Naya. Week of Nov 30–Dec 4 is Review week — Dec 1 lab is the review session, not the exam (verified Nov 30). ⟲ sync"},
     {block:"midday", id:"valterout-sync", tx:"Room 2 checkout: Valter Junior out (Booking.com, Dec 7–8 stay ends today) — clean after checkout", badge:"clean", note:"Booking.com res 6658329181. ⟲ sync"},
     {block:"midday", id:"alberto2out-sync", tx:"Room 3 checkout: Alberto out (Airbnb, Dec 7–8 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HM5Y9EYXB3. ⟲ sync"},
-    {block:"eve", id:"chasedec-eve-sync", tx:"Tomorrow: PAY Dad's Visa Chase + car payment — both due Dec 9", badge:"money", note:"December cycle, from Victor's card due-date list; ONE car payment on the 9th. ⟲ sync"}
+    {block:"eve", id:"chasedec-eve-sync", tx:"Tomorrow: PAY Dad's Visa Chase + car payment — both due Dec 9", badge:"money", note:"December cycle, from Victor's card due-date list; ONE car payment on the 9th. ⟲ sync"},
+    {block:"midday", id:"azel-sync", tx:"Room 3 check-in: Azel Cruz in (Airbnb, Dec 8, same-day booking) — ready by 2:00 PM, back-to-back after Alberto out", badge:"clean", top:1, note:"Same-day booking confirmed 9:35 AM Dec 8 (dated notes); checkout date/amount not recorded. ⟲ sync"},
+    {block:"aft", id:"ebaydec8-sync", tx:"Ship eBay NEW Dec 8 sale: 11-15536-60658 ($34.99, Philips Sonicare Brilliant HX3792/21 Black Metallic) — not cancelled, not verified shipped", badge:"lynn", note:"In ebay_grok_feed.json (Dec 8); not in ebay_cancelled.json. ⟲ sync"}
   ],
   "2026-12-09":[
     {block:"aft", id:"exam4", tx:"⭐ CHEM 116 EXAM 4 — TODAY", badge:"class", top:1, note:"Lowest of the 4 exams gets dropped. Finish strong anyway."},
@@ -710,7 +712,8 @@ const DATED = {
     {block:"midday", id:"mery-sync", tx:"Room 3 check-in: Mery Cusiche Huamaní in (Booking.com, Dec 19–22, $183.60 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 5642268697. ⟲ sync"}
   ],
   "2026-12-20":[
-    {block:"midday", id:"ameliaout-sync", tx:"Room 2 checkout: Amelia out (Airbnb, Dec 18–20 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HMPH4X4RBN. ⟲ sync"}
+    {block:"midday", id:"ameliaout-sync", tx:"Room 2 checkout: Amelia out (Airbnb, Dec 18–20 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HMPH4X4RBN. ⟲ sync"},
+    {block:"eve", id:"robinhooddec-eve-sync", tx:"Tomorrow: PAY Robinhood ($35 minimum) + Capital One Quicksilver — both due Dec 21", badge:"money", note:"December cycle; Robinhood statement balance $1,169.96, minimum $35 due Dec 21 (Dec 7 reminder, per Dec 8 cc-payment check). ⟲ sync"}
   ],
   "2026-12-22":[
     {block:"midday", id:"meryout-sync", tx:"Room 3 checkout: Mery Cusiche Huamaní out (Booking.com, Dec 19–22 stay ends today) — clean after checkout", badge:"clean", note:"Booking.com res 5642268697. ⟲ sync"},
@@ -718,7 +721,8 @@ const DATED = {
   ],
   "2026-12-21":[
     {block:"eve", id:"ewrap", tx:"CAS 014 EWRAP Portfolio DUE 11:59 PM", badge:"class", top:1, note:"Last school item of the semester."},
-    {block:"midday", id:"berthelot-sync", tx:"Room 2 check-in: Berthelot Rosalinda in (Booking.com, Dec 21–22, $57.38 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 6697676021. ⟲ sync"}
+    {block:"midday", id:"berthelot-sync", tx:"Room 2 check-in: Berthelot Rosalinda in (Booking.com, Dec 21–22, $57.38 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 6697676021. ⟲ sync"},
+    {block:"early", id:"robinhooddec-sync", tx:"PAY Robinhood ($35 minimum, $1,169.96 balance) + Capital One Quicksilver — both due TODAY (Dec 21)", badge:"money", top:1, note:"December cycle; Robinhood statement balance $1,169.96, minimum $35 due Dec 21 (Dec 7 reminder, per Dec 8 cc-payment check). ⟲ sync"}
   ]
 };
 /* Saturday move-pack reminders in November */
@@ -760,7 +764,8 @@ const DUE = [
   {d:"2026-12-11", tx:"PAY BofA card ending 1671 ($3.98) + G.N. Amex (due 11th)", tag:"Bank"},
   {d:"2026-12-13", tx:"PAY Van Payment (due 13th)", tag:"Bank"},
   {d:"2026-12-17", tx:"PAY Dad's BofA + T-Mobile Internet (due 17th)", tag:"Bank"},
-  {d:"2026-12-21", tx:"CAS 014 EWRAP Portfolio — 11:59 PM", tag:"School"}
+  {d:"2026-12-21", tx:"CAS 014 EWRAP Portfolio — 11:59 PM", tag:"School"},
+  {d:"2026-12-21", tx:"PAY Robinhood ($35 minimum) + Capital One Quicksilver (due 21st)", tag:"Bank"}
 ];
 function renderDues(){
   const base = parseD(cur);
