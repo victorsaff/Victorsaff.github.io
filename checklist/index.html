@@ -691,7 +691,8 @@ const DATED = {
     {block:"midday", id:"michael-sync", tx:"Room 2 check-in: Michael Faiella in (Booking.com, Dec 12–13, $57.38 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 6736241593. ⟲ sync"},
     {block:"midday", id:"stephanieout-sync", tx:"Room 3 checkout: Stephanie out (Airbnb, Dec 11–12 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HM9TQZQF4D. ⟲ sync"},
     {block:"eve", id:"vandec-eve-sync", tx:"Tomorrow: PAY Van Payment — due Dec 13", badge:"money", note:"December cycle, from Victor's card due-date list. ⟲ sync"},
-    {block:"aft", id:"shopify1390-sync", tx:"🚚 Ship Shopify order #1390 — Lydia Adams, Oral-B Cross Action brush heads 10-count, $24.99, to Ottawa, Canada — check label cost before sending ($0 shipping charged)", badge:"lynn", note:"Shopify order Dec 11 4:13 PM, paid, not verified shipped. ⟲ sync"}
+    {block:"aft", id:"shopify1390-sync", tx:"🚚 Ship Shopify order #1390 — Lydia Adams, Oral-B Cross Action brush heads 10-count, $24.99, to Ottawa, Canada — check label cost before sending ($0 shipping charged)", badge:"lynn", note:"Shopify order Dec 11 4:13 PM, paid, not verified shipped. ⟲ sync"},
+    {block:"eve", id:"ebaydec11-sync", tx:"Ship eBay order 25-15526-77953 ($34.99, Dec 11 sale) — not cancelled, not verified shipped", badge:"lynn", note:"In ebay_grok_feed.json (Dec 11); not in ebay_cancelled.json. ⟲ sync"}
   ],
   "2026-12-13":[
     {block:"midday", id:"jarradout-sync", tx:"Room 3 checkout: Jarrad Costantino out (Booking.com, Dec 12–13 stay ends today) — clean after checkout", badge:"clean", note:"Booking.com res 6950139990. ⟲ sync"},
@@ -704,7 +705,8 @@ const DATED = {
     {block:"midday", id:"shrondaout-sync", tx:"Room 1 checkout: shronda bell out (Booking.com, Dec 12–14 stay ends today) — clean after checkout", badge:"clean", note:"Booking.com res 5691450907. ⟲ sync"},
     {block:"midday", id:"normaout-sync", tx:"Room 2 checkout: Norma out (Airbnb, Dec 13–14 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HM3BCWXK5F. ⟲ sync"},
     {block:"midday", id:"deanout-sync", tx:"Room 3 checkout: Dean out (Airbnb, Dec 13–14 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HMHTQHM5NQ. ⟲ sync"},
-    {block:"midday", id:"owen-sync", tx:"Room 2 check-in: Owen Hannah in (Booking.com, Dec 14–15, $57.38 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 5534325750. ⟲ sync"}
+    {block:"midday", id:"owen-sync", tx:"Room 2 check-in: Owen Hannah in (Booking.com, Dec 14–15, $57.38 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 5534325750. ⟲ sync"},
+    {block:"aft", id:"amazondec14-sync", tx:"🚚 Ship Amazon order 113-7839930-3562666 ($209.99, Sonicare DiamondClean 2-Pack Black) — Unshipped, ship by TODAY Dec 14", badge:"lynn", note:"Verified Unshipped in Seller Central Dec 11 8:01 PM refresh; ship by Mon Dec 14, 2026. ⟲ sync"}
   ],
   "2026-12-15":[
     {block:"midday", id:"lilya-sync", tx:"Room 2 check-in: lilya farber in (Booking.com, Dec 15–16, $65.03 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 6432609139. ⟲ sync"},
@@ -756,7 +758,11 @@ const DATED = {
     {block:"early", id:"dec25pay-sync", tx:"PAY PayPal Line of Credit + Chase GN Biz — both due TODAY (Dec 25)", badge:"money", top:1, note:"December cycle, from Victor's card due-date list (due 25th). Amounts to be confirmed. ⟲ sync"},
     {block:"midday", id:"maheshout-sync", tx:"Room 3 checkout: Mahesh Chapai out (Booking.com, Dec 24–25 stay ends today) — clean after checkout", badge:"clean", note:"Booking.com res 6391993235. ⟲ sync"},
     {block:"midday", id:"gabriel-sync", tx:"Room 2 check-in: Gabriel in (Airbnb, Dec 25–27, $160.55) — ready by 2:00 PM", badge:"clean", top:1, note:"Airbnb HM5K5DT82R, Premium King Bed Room = Room 2. ⟲ sync"},
-    {block:"midday", id:"johanna-sync", tx:"Room 3 check-in: Johanna Avila in (Booking.com, Dec 25–27, $114.75 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 6245027786. ⟲ sync"}
+    {block:"midday", id:"johanna-sync", tx:"Room 3 check-in: Johanna Avila in (Booking.com, Dec 25–27, $114.75 net) — ready by 2:00 PM", badge:"clean", top:1, note:"Booking.com res 6245027786. ⟲ sync"},
+    {block:"eve", id:"dec26pay-eve-sync", tx:"Tomorrow: PAY Chase Biz — due Dec 26", badge:"money", note:"December cycle, from Victor's card due-date list (due 26th). ⟲ sync"}
+  ],
+  "2026-12-26":[
+    {block:"early", id:"dec26pay-sync", tx:"PAY Chase Biz — due TODAY (Dec 26)", badge:"money", top:1, note:"December cycle, from Victor's card due-date list (due 26th). Amount to be confirmed. ⟲ sync"}
   ],
   "2026-12-27":[
     {block:"midday", id:"gabrielout-sync", tx:"Room 2 checkout: Gabriel out (Airbnb, Dec 25–27 stay ends today) — clean after checkout", badge:"clean", note:"Airbnb HM5K5DT82R. ⟲ sync"},
@@ -813,7 +819,8 @@ const DUE = [
   {d:"2026-12-21", tx:"CAS 014 EWRAP Portfolio — 11:59 PM", tag:"School"},
   {d:"2026-12-21", tx:"PAY Robinhood ($35 minimum) + Capital One Quicksilver (due 21st)", tag:"Bank"},
   {d:"2026-12-24", tx:"PAY Credit One + Discover 6402 ($2.99) + BofA 3770 ($71 minimum) (due 24th)", tag:"Bank"},
-  {d:"2026-12-25", tx:"PAY PayPal Line of Credit + Chase GN Biz (due 25th)", tag:"Bank"}
+  {d:"2026-12-25", tx:"PAY PayPal Line of Credit + Chase GN Biz (due 25th)", tag:"Bank"},
+  {d:"2026-12-26", tx:"PAY Chase Biz (due 26th)", tag:"Bank"}
 ];
 function renderDues(){
   const base = parseD(cur);
