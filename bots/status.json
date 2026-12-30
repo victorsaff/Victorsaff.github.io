@@ -1,0 +1,88 @@
+{
+  "updated": "2026-12-30T01:20:00-05:00",
+  "command_center_url": "",
+  "usage": {
+    "percent": 49.7,
+    "resets": "Thu Dec 31, 4:39 PM ET"
+  },
+  "bots": [
+    {
+      "name": "Grok Bot",
+      "id": "728c56b3-b444-4b7e-a81f-0116944a6af8",
+      "status": "Working",
+      "note": "Coordinator. Twice-daily status reports at 8 AM and 8 PM ET."
+    },
+    {
+      "name": "Airbnb/Booking/Agoda",
+      "id": "35e36236-ba61-4f97-9989-0d57c031cb40",
+      "status": "Working",
+      "note": "All three platforms signed in. No double bookings Dec 30 to Jan 2."
+    },
+    {
+      "name": "Guest Messaging Bot",
+      "id": "bc91cab3-c245-4377-b369-b7a408ee7032",
+      "status": "Working",
+      "note": "Check-ins and welcomes sent today."
+    },
+    {
+      "name": "Guest Reviews Bot",
+      "id": "9502cdcc-6626-4aa1-ab45-f8084e29aa51",
+      "status": "Working",
+      "note": "Noon review run done."
+    },
+    {
+      "name": "Nasser Airbnb Account",
+      "id": "2f22dcdc-a784-4c93-93dc-f17ae5bd133b",
+      "status": "Waiting approval",
+      "note": "Extra-night offers for two 18 Puritan guests need your OK."
+    },
+    {
+      "name": "AMZ/W/EBAY",
+      "id": "58ee2587-5134-4832-a650-fe7a5af7956b",
+      "status": "Working",
+      "note": "All Walmart and Amazon orders due today shipped. eBay API login still rejected."
+    },
+    {
+      "name": "E-comm Customer Messages",
+      "id": "13bb6640-05a8-41b9-984b-3cd0818d2d08",
+      "status": "Waiting on you",
+      "note": "Needs the Sonicare Advanced Clean model number for an eBay buyer, due ~11 AM ET."
+    },
+    {
+      "name": "Pallet & Inventory Sourcing Bot",
+      "id": "1f1436a7-895f-4ac4-969b-262763dc8d98",
+      "status": "Working",
+      "note": "Nightly B-Stock scan: no qualifying lots."
+    },
+    {
+      "name": "H Costco",
+      "id": "33755ccc-5208-4adf-84bd-1d13db238323",
+      "status": "Working",
+      "note": "Chasing refund on a delayed Costco order. Daily updates start this morning."
+    },
+    {
+      "name": "Dads BOT",
+      "id": "922705c4-57ca-4874-94f5-6d9effcb2008",
+      "status": "Waiting on you",
+      "note": "Waiting for Dad's Wayfair login after his background check."
+    },
+    {
+      "name": "MAKE MUSE FASTER",
+      "id": "6ef074e5-b6db-4819-91bc-fddeff1ae120",
+      "status": "Working",
+      "note": "Largest usage share this week (29%)."
+    },
+    {
+      "name": "TRADING BOT",
+      "id": "09a6fd31-4f5f-4474-b2f1-112453cf7f3b",
+      "status": "Idle",
+      "note": "Next run Sun Jan 3, 6 PM ET. No trades executed."
+    },
+    {
+      "name": "School",
+      "id": "8cdb13d7-7fec-4b72-9c54-424ce25d3a38",
+      "status": "Standstill",
+      "note": "No routines or recent work."
+    }
+  ]
+}

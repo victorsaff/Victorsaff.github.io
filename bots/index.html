@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<meta name="color-scheme" content="dark">
+<title>Bot Network</title>
+<style>
+  :root {
+    --bg: #0b1018;
+    --bg-elev: #121925;
+    --card: #161e2c;
+    --card-border: #273246;
+    --text: #eef3fb;
+    --muted: #93a3b8;
+    --line: #2a3648;
+    --green: #34d399;
+    --green-bg: #0d2a22;
+    --amber: #f5b942;
+    --amber-bg: #2c2108;
+    --gray: #9aa8ba;
+    --gray-bg: #1c2430;
+    --red: #f87171;
+    --red-bg: #2d1416;
+    --blue: #60a5fa;
+    --blue-bg: #122033;
+    --accent: #7dd3fc;
+    --btn: #1d4ed8;
+    --btn-press: #1e40af;
+    --danger: #fecaca;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(1200px 500px at 50% -120px, #173056 0%, transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: calc(16px + var(--safe-top)) 14px calc(28px + var(--safe-bottom));
+  }
+
+  .wrap { max-width: 430px; margin: 0 auto; }
+
+  header.hero { margin: 4px 2px 16px; }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .updated {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .command {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    margin: 14px 0 0;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #2563eb, #1d4ed8);
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    box-shadow: var(--shadow);
+  }
+
+  .command:active { transform: scale(0.99); background: #1e40af; }
+
+  .usage, .counts, .filters, .error, .empty {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .usage { padding: 14px 14px 12px; margin-bottom: 10px; }
+
+  .usage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .usage-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .usage-pct { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+
+  .meter {
+    height: 10px;
+    margin-top: 10px;
+    background: #0a0f16;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .meter > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+  }
+
+  .usage-reset {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+
+  .count {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 6px 7px;
+    text-align: center;
+  }
+
+  .count b { display: block; font-size: 18px; line-height: 1.1; }
+  .count span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: calc(8px + var(--safe-top));
+    z-index: 5;
+  }
+
+  .filters button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    min-height: 44px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .filters button[aria-pressed="true"] {
+    background: #243044;
+    color: var(--text);
+  }
+
+  .filters button:active { transform: scale(0.98); }
+
+  .list { display: flex; flex-direction: column; gap: 10px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .badge.working { color: var(--green); background: var(--green-bg); }
+  .badge.waiting { color: var(--amber); background: var(--amber-bg); }
+  .badge.standstill { color: var(--gray); background: var(--gray-bg); }
+  .badge.login { color: var(--red); background: var(--red-bg); }
+  .badge.idle { color: var(--blue); background: var(--blue-bg); }
+
+  .note {
+    margin: 10px 0 0;
+    color: #c5d0de;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    border-radius: 14px;
+    background: var(--btn);
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .open:active { background: var(--btn-press); transform: scale(0.99); }
+
+  .error, .empty, .loading {
+    padding: 18px 16px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .error {
+    color: var(--danger);
+    border-color: #5b2428;
+    background: #221416;
+  }
+
+  .error strong { display: block; color: #fff; margin-bottom: 6px; font-size: 16px; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Bot Network</h1>
+      <p class="updated" id="updated">Loading status…</p>
+      <a class="command hidden" id="command-center" href="#">Open Command Center</a>
+    </header>
+
+    <section class="usage hidden" id="usage" aria-label="Weekly usage">
+      <div class="usage-top">
+        <div class="usage-label">Weekly usage</div>
+        <div class="usage-pct" id="usage-pct">—</div>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="usage-bar"></i></div>
+      <p class="usage-reset" id="usage-reset"></p>
+    </section>
+
+    <section class="counts hidden" id="counts" aria-label="Status counts"></section>
+
+    <nav class="filters hidden" id="filters" aria-label="Filter bots">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="needs" aria-pressed="false">Needs you</button>
+      <button type="button" data-filter="working" aria-pressed="false">Working</button>
+      <button type="button" data-filter="standstill" aria-pressed="false">Standstill</button>
+    </nav>
+
+    <div class="loading" id="loading">Fetching the latest bot status…</div>
+    <div class="error hidden" id="error" role="alert"></div>
+    <div class="empty hidden" id="empty">No bots match this filter.</div>
+    <div class="list" id="list"></div>
+  </div>
+
+<script>
+(function () {
+  var STATUS_META = {
+    "Working": { cls: "working", rank: 3, needs: false },
+    "Waiting approval": { cls: "waiting", rank: 1, needs: true },
+    "Waiting on you": { cls: "waiting", rank: 0, needs: true },
+    "Standstill": { cls: "standstill", rank: 5, needs: false },
+    "Login issue": { cls: "login", rank: 2, needs: true },
+    "Idle": { cls: "idle", rank: 4, needs: false }
+  };
+  var COUNT_ORDER = ["Waiting on you", "Waiting approval", "Login issue", "Working", "Idle", "Standstill"];
+
+  var state = { bots: [], filter: "all" };
+
+  function $(id) { return document.getElementById(id); }
+
+  function formatUpdated(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "Last updated: " + iso;
+    var formatted = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true
+    }).format(d);
+    return "Last updated " + formatted + " ET";
+  }
+
+  function metaFor(status) {
+    return STATUS_META[status] || { cls: "standstill", rank: 9, needs: false };
+  }
+
+  function sortBots(bots) {
+    return bots.slice().sort(function (a, b) {
+      var ra = metaFor(a.status).rank;
+      var rb = metaFor(b.status).rank;
+      if (ra !== rb) return ra - rb;
+      return String(a.name).localeCompare(String(b.name));
+    });
+  }
+
+  function matchesFilter(bot, filter) {
+    if (filter === "all") return true;
+    if (filter === "needs") return metaFor(bot.status).needs;
+    if (filter === "working") return bot.status === "Working";
+    if (filter === "standstill") return bot.status === "Standstill";
+    return true;
+  }
+
+  function renderCounts(bots) {
+    var counts = {};
+    COUNT_ORDER.forEach(function (s) { counts[s] = 0; });
+    bots.forEach(function (bot) {
+      if (counts[bot.status] == null) counts[bot.status] = 0;
+      counts[bot.status] += 1;
+    });
+    var html = COUNT_ORDER.map(function (status) {
+      return '<div class="count"><b>' + counts[status] + "</b><span>" + status + "</span></div>";
+    }).join("");
+    $("counts").innerHTML = html;
+    $("counts").classList.remove("hidden");
+  }
+
+  function renderCommandCenter(url) {
+    var link = $("command-center");
+    var href = typeof url === "string" ? url.trim() : "";
+    if (!href) {
+      link.removeAttribute("href");
+      link.classList.add("hidden");
+      return;
+    }
+    link.href = href;
+    link.classList.remove("hidden");
+  }
+
+  function renderUsage(usage) {
+    if (!usage) return;
+    var pct = Number(usage.percent);
+    if (!isFinite(pct)) pct = 0;
+    var clamped = Math.max(0, Math.min(100, pct));
+    $("usage-pct").textContent = (Math.round(pct * 10) / 10) + "% used";
+    $("usage-bar").style.width = clamped + "%";
+    $("usage-reset").textContent = usage.resets ? ("Resets " + usage.resets) : "";
+    $("usage").classList.remove("hidden");
+  }
+
+  function cardEl(bot) {
+    var meta = metaFor(bot.status);
+    var article = document.createElement("article");
+    article.className = "card";
+
+    var head = document.createElement("div");
+    head.className = "card-head";
+
+    var title = document.createElement("h2");
+    title.textContent = bot.name || "Untitled bot";
+
+    var badge = document.createElement("span");
+    badge.className = "badge " + meta.cls;
+    badge.textContent = bot.status || "Unknown";
+
+    head.appendChild(title);
+    head.appendChild(badge);
+
+    var note = document.createElement("p");
+    note.className = "note";
+    note.textContent = bot.note || "";
+
+    var link = document.createElement("a");
+    link.className = "open";
+    link.href = "grokbot://app/v1/agent?id=" + encodeURIComponent(bot.id || "");
+    link.textContent = "Open chat";
+
+    article.appendChild(head);
+    article.appendChild(note);
+    article.appendChild(link);
+    return article;
+  }
+
+  function renderList() {
+    var list = $("list");
+    list.innerHTML = "";
+    var visible = sortBots(state.bots).filter(function (bot) {
+      return matchesFilter(bot, state.filter);
+    });
+    visible.forEach(function (bot) { list.appendChild(cardEl(bot)); });
+    $("empty").classList.toggle("hidden", visible.length > 0);
+  }
+
+  function showError(message) {
+    $("loading").classList.add("hidden");
+    $("usage").classList.add("hidden");
+    $("counts").classList.add("hidden");
+    $("filters").classList.add("hidden");
+    renderCommandCenter("");
+    $("list").innerHTML = "";
+    $("empty").classList.add("hidden");
+    $("updated").textContent = "Status unavailable";
+    var box = $("error");
+    box.innerHTML = "<strong>Could not load bot status</strong>" + message;
+    box.classList.remove("hidden");
+  }
+
+  function showData(data) {
+    if (!data || !Array.isArray(data.bots)) {
+      throw new Error("status.json is missing a bots list.");
+    }
+    state.bots = data.bots;
+    $("loading").classList.add("hidden");
+    $("error").classList.add("hidden");
+    $("updated").textContent = data.updated ? formatUpdated(data.updated) : "Last updated unknown";
+    renderCommandCenter(data.command_center_url);
+    renderUsage(data.usage);
+    renderCounts(data.bots);
+    $("filters").classList.remove("hidden");
+    renderList();
+  }
+
+  $("filters").addEventListener("click", function (event) {
+    var btn = event.target.closest("button[data-filter]");
+    if (!btn) return;
+    state.filter = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call($("filters").querySelectorAll("button"), function (el) {
+      el.setAttribute("aria-pressed", el === btn ? "true" : "false");
+    });
+    renderList();
+  });
+
+  var url = "status.json?t=" + Date.now();
+  fetch(url, { cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status + " while loading status.json.");
+      return res.json();
+    })
+    .then(showData)
+    .catch(function (err) {
+      showError(err && err.message ? err.message : "The status file could not be read.");
+    });
+})();
+</script>
+</body>
+</html>
