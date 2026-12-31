@@ -67,7 +67,7 @@
 </head>
 <body>
 <h1>Business Dashboard - Live Sales</h1>
-<div class="updated">Updated 31 Dec 2026, 10:07 New York. Revenue counts at sale time; the page refreshes itself.</div>
+<div class="updated">Updated 31 Dec 2026, 09:48 New York. Revenue counts at sale time; the page refreshes itself.</div>
 <div class="cards"><button type="button" class="card period-card" data-period="today" onclick="selectPeriod('today', true)"><div class="card-label">Today</div><div class="card-gross">$532.59 <span>gross</span></div><div class="card-net">$438.56 <span>net</span></div></button><button type="button" class="card period-card" data-period="yesterday" onclick="selectPeriod('yesterday', true)"><div class="card-label">Yesterday</div><div class="card-gross">$721.91 <span>gross</span></div><div class="card-net">$524.98 <span>net</span></div></button><button type="button" class="card period-card" data-period="last7" onclick="selectPeriod('last7', true)"><div class="card-label">Last 7 days</div><div class="card-gross">$6,350.64 <span>gross</span></div><div class="card-net">$4,571.62 <span>net</span></div></button><button type="button" class="card period-card" data-period="last30" onclick="selectPeriod('last30', true)"><div class="card-label">Last 30 days</div><div class="card-gross">$18,459.03 <span>gross</span></div><div class="card-net">$14,064.28 <span>net</span></div></button><button type="button" class="card period-card" data-period="mtd" onclick="selectPeriod('mtd', true)"><div class="card-label">Month to date</div><div class="card-gross">$18,564.02 <span>gross</span></div><div class="card-net">$14,142.06 <span>net</span></div></button><button type="button" class="card period-card" data-period="last_month" onclick="selectPeriod('last_month', true)"><div class="card-label">Last month</div><div class="card-gross">$26,914.49 <span>gross</span></div><div class="card-net">$19,589.01 <span>net</span></div></button></div>
 <p class="hint">Tap a period above to see its breakdown: every business, day by day, and the individual sales. Tap a day to see just that day's sales.</p>
 <div id="breakdown">
@@ -484,7 +484,7 @@ async function loadData() {
        is_sale: a[5] !== 0 }));
   return d;
 }
-const BAKED = "1798729674";
+const BAKED = "1798728489";
 setInterval(async () => {
   try {
     const r = await fetch("version.json", { cache: "no-store" });
